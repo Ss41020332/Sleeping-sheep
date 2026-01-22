@@ -1,0 +1,296 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    min-height: 100vh;
+    color: #fff;
+    overflow-x: hidden;
+    touch-action: manipulation;
+}
+
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent);
+    background-repeat: repeat;
+    background-size: 200px 100px;
+    animation: twinkle 20s ease-in-out infinite;
+    z-index: 1;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+.moon {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, #f0f8ff 0%, #e6f3ff 50%, transparent 70%);
+    border-radius: 50%;
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.6);
+    animation: glow 3s ease-in-out infinite alternate;
+    z-index: 2;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 25px rgba(255, 255, 255, 0.6); }
+    to { box-shadow: 0 0 40px rgba(255, 255, 255, 0.9); }
+}
+
+.container {
+    max-width: 100%;
+    margin: 0;
+    padding: 15px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 10;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    font-weight: 300;
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+.progress {
+    font-size: 1.1rem;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 12px 20px;
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+    display: inline-block;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+#current-count {
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: #a8e6cf;
+}
+
+.game-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 10px;
+    min-height: 50vh;
+    position: relative;
+    touch-action: manipulation;
+}
+
+.fence {
+    position: absolute;
+    bottom: 0;
+    left: 10%;
+    right: 10%;
+    height: 50px;
+    background: linear-gradient(180deg, transparent 0%, rgba(139, 69, 19, 0.4) 60%);
+    border-top: 3px solid rgba(139, 69, 19, 0.7);
+    border-radius: 20px 20px 0 0;
+    z-index: 1;
+}
+
+.sheep-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    max-width: 400px;
+    width: 100%;
+    padding-bottom: 60px;
+    z-index: 2;
+}
+
+.sheep {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(45deg, #a8e6cf, #dcedc1);
+    border-radius: 50% 50% 40% 40%;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: float 3s ease-in-out infinite;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: #4a7c59;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    flex: 0 0 auto;
+    touch-action: manipulation;
+}
+
+.sheep:active {
+    transform: scale(0.95);
+}
+
+.sheep::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 24px;
+    width: 16px;
+    height: 16px;
+    background: #f7f7f7;
+    border-radius: 50%;
+    box-shadow: 20px -4px 0 #f7f7f7;
+}
+
+.sheep::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 20px;
+    background: #4a7c59;
+    border-radius: 50%;
+}
+
+.sheep.entering {
+    animation: sheepJumpIn 1s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes sheepJumpIn {
+    0% {
+        opacity: 0;
+        transform: translateY(150px) scale(0.6) rotate(-20deg);
+    }
+    60% {
+        opacity: 1;
+        transform: translateY(-15px) scale(1.1);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+    }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+}
+
+.sheep.clicked {
+    animation: shake 0.5s ease;
+}
+
+.sheep.correct {
+    background: linear-gradient(45deg, #ffd89b, #f7f7f7);
+    animation: jumpOut 0.7s ease forwards;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+}
+
+@keyframes jumpOut {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-40px) scale(1.2); }
+    100% { transform: translateY(-120px) scale(0.4); opacity: 0; }
+}
+
+.controls {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 1rem;
+    font-family: inherit;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    min-width: 120px;
+    touch-action: manipulation;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.win-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: rgba(168, 230, 207, 0.98);
+    color: #4a7c59;
+    padding: 35px 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(20px);
+    z-index: 100;
+    max-width: 90vw;
+    animation: winSlide 0.4s ease forwards;
+    display: none;
+}
+
+.win-message h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.win-message p {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+@keyframes winSlide {
+    to {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .sheep {
+        width: 70px;
+        height: 70px;
+        font-size: 1.4rem;
+    }
+}

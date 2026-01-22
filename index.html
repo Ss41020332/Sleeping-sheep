@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>數綿羊 - 助眠小遊戲</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="moon"></div>
+    
+    <div class="container">
+        <header>
+            <h1>🐑 數綿羊</h1>
+            <div class="progress">
+                <span id="current-count">1</span> / 100
+            </div>
+        </header>
+        
+        <main>
+            <div class="game-area" id="gameArea">
+                <div class="fence"></div>
+            </div>
+            
+            <div class="controls">
+                <button id="restart-btn">重新開始</button>
+                <button id="mute-btn">🔊</button>
+            </div>
+        </main>
+        
+        <div class="win-message" id="winMessage">
+            <h2>😴 恭喜完成！</h2>
+            <p>數完 100 隻綿羊了</p>
+            <p>該睡覺囉 💤</p>
+            <button onclick="game.restartGame()">再來一輪</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
